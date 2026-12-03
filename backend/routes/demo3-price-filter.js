@@ -252,8 +252,8 @@ router.get('/search', async (req, res) => {
 
   try {
     const pool = await getPool();
-    const searchSql = `SELECT Id, Name, Description, Price, Category FROM Products WHERE Name LIKE '%${searchKeyword}%' OR Description LIKE '%${searchKeyword}%'`;
-    const searchResult = await pool.request().query(searchSql);
+    const searchSql = `SELECT Id, Name, Description, Price, Category FROM Products WHERE Name LIKE @keyword OR Description LIKE @keyword`;
+    const searchResult = await pool.request().input('keyword', `%${searchKeyword}%`).query(searchSql);
     const cards = (searchResult.recordset || []).map(formatProductCard);
 
     return res.json({
