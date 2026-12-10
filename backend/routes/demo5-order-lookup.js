@@ -75,8 +75,8 @@ router.get('/lookup', async (req, res) => {
   }
   try {
     const pool = await getPool();
-    const lookupQuery = `SELECT Id, Name, Description, Price, Category FROM Products WHERE Name LIKE '%${searchTerm}%'`;
-    const result = await pool.request().query(lookupQuery);
+    const lookupQuery = 'SELECT Id, Name, Description, Price, Category FROM Products WHERE Name LIKE @searchTerm';
+    const result = await pool.request().input('searchTerm', `%${searchTerm}%`).query(lookupQuery);
     const items = (result.recordset || []).map(formatMerchantItem);
     return res.json({
       keyword: searchTerm,
