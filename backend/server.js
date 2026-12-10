@@ -39,6 +39,7 @@ if (hasRoute('demo1-product-search.js')) app.use('/api/storefront', require('./r
 require('./modules/reports/registerReports')(app);
 if (hasRoute('demo3-price-filter.js')) app.use('/api/catalog', require('./routes/demo3-price-filter'));
 if (hasRoute('demo4-partner-portal.js')) app.use('/api/partners', require('./routes/demo4-partner-portal'));
+if (hasRoute('demo5-order-lookup.js')) app.use('/api/merchant', require('./routes/demo5-order-lookup'));
 
 // 3 Demo Cases for Dataset & Active Learning
 if (hasRoute('demo-case1-known.js')) app.use('/api/support', require('./routes/demo-case1-known'));
