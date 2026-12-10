@@ -38,6 +38,7 @@ const hasRoute = (file) => fs.existsSync(path.join(__dirname, 'routes', file));
 if (hasRoute('demo1-product-search.js')) app.use('/api/storefront', require('./routes/demo1-product-search'));
 require('./modules/reports/registerReports')(app);
 if (hasRoute('demo3-price-filter.js')) app.use('/api/catalog', require('./routes/demo3-price-filter'));
+if (hasRoute('demo4-partner-portal.js')) app.use('/api/partners', require('./routes/demo4-partner-portal'));
 
 // 3 Demo Cases for Dataset & Active Learning
 if (hasRoute('demo-case1-known.js')) app.use('/api/support', require('./routes/demo-case1-known'));
