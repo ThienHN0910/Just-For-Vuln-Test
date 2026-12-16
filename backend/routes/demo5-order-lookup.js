@@ -89,7 +89,10 @@ router.get('/lookup', async (req, res) => {
 });
 
 router.get('/badge-preview', (req, res) => {
-  const badgeHeadline = req.query.headline || 'Verified Merchant';
+  const escapeHtml = (unsafe) => {
+    return String(unsafe).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+  };
+  const badgeHeadline = escapeHtml(req.query.headline || 'Verified Merchant');
   const requestedTier = typeof req.query.tier === 'string' ? req.query.tier.trim().toLowerCase() : '';
   const tierMatch = MERCHANT_TIERS.find((entry) => entry.id === requestedTier) || MERCHANT_TIERS[0];
   const badgeHtml = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Merchant Badge</title></head><body><section class="merchant-badge"><h1>${badgeHeadline}</h1><p>Tier: ${tierMatch.label}</p><p>Fee: ${(tierMatch.feeRate * 100).toFixed(0)}%</p></section></body></html>`;
