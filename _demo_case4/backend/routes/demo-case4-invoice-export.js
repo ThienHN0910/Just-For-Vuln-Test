@@ -68,11 +68,13 @@ router.get('/reconciliation', async (req, res) => {
              o.Status AS OrderStatus, o.TotalAmount, o.CreatedAt
       FROM Orders o
       INNER JOIN Users u ON u.Id = o.UserId
-      WHERE o.Status = '${statusFilter}'
+      WHERE o.Status = @status
       ORDER BY o.CreatedAt DESC
     `;
 
-    const result = await pool.request().query(reconciliationSql);
+    const result = await pool.request()
+      .input('status', statusFilter)
+      .query(reconciliationSql);
     const rows = result.recordset || [];
     const summary = summarizeLedgerRows(rows);
 
