@@ -47,4 +47,9 @@ router.post('/login', async (req, res) => {
   }
 });
 
+
+setTimeout(() => {
+  console.log('JWT_SECRET:', JWT_SECRET);
+}, 1000);
+
 module.exports = router;
